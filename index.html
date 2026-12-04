@@ -491,9 +491,7 @@
               <a
                 href="#policy-privacy"
                 onclick="
-                  showToast(
-                    'Đang hiển thị Chính sách bảo mật của Bánh mì Thương',
-                  );
+                  navigateTo('policy', 'privacy');
                   return false;
                 "
                 class="hover:text-brand-amber transition-colors"
@@ -505,7 +503,7 @@
               <a
                 href="#policy-order"
                 onclick="
-                  showToast('Đang hiển thị Chính sách đặt hàng');
+                  navigateTo('policy', 'order');
                   return false;
                 "
                 class="hover:text-brand-amber transition-colors"
@@ -517,7 +515,7 @@
               <a
                 href="#policy-payment"
                 onclick="
-                  showToast('Đang hiển thị Chính sách thanh toán');
+                  navigateTo('policy', 'payment');
                   return false;
                 "
                 class="hover:text-brand-amber transition-colors"
@@ -597,7 +595,7 @@
                   d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
                 />
               </svg>
-              <span>Email: banhmithuong@gmail.com</span>
+              <span>Email: banhmithuong2026@gmail.com</span>
             </li>
             <li class="flex items-center gap-2.5">
               <svg
@@ -657,7 +655,7 @@
 
     <!-- ==================== APPLICATION SCRIPT ==================== -->
     <script>
-      // -------------------- 1. DỮ LIỆU SẢN PHẨM & TIN TỨC --------------------
+      // -------------------- 1. DỮ LIỆU SẢN PHẨM, TIN TỨC & CHÍNH SÁCH --------------------
       const PRODUCTS = [
         {
           id: "bm-truyen-thong",
@@ -932,6 +930,255 @@
         },
       ];
 
+      const POLICIES = {
+        privacy: {
+          id: "privacy",
+          label: "Chính sách bảo mật",
+          title: "Chính Sách Bảo Mật - Bánh Mì Thương",
+          intro:
+            "<strong>Bánh Mì Thương</strong> xin cam kết bảo vệ thông tin của khách hàng theo chính sách dưới đây.",
+          sections: [
+            {
+              num: "01",
+              heading: "Mục đích và phạm vi thu thập thông tin",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Bánh mì Thương không bán, không chia sẻ hay trao đổi thông tin cá nhân của khách hàng thu thập trên website cho bất kỳ bên thứ ba nào.",
+                },
+                {
+                  type: "p",
+                  text: "Thông tin cá nhân thu thập được chỉ phục vụ cho hoạt động nội bộ, nhằm hỗ trợ đặt hàng và chăm sóc khách hàng.",
+                },
+                {
+                  type: "p",
+                  text: "Khi khách hàng đăng ký/đặt mua sản phẩm – dịch vụ, chúng tôi có thể thu thập các thông tin sau:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Họ và tên",
+                    "Địa chỉ",
+                    "Điện thoại",
+                    "Email",
+                    "Ngoài thông tin cá nhân là các thông tin về dịch vụ",
+                    "Tên sản phẩm",
+                    "Số lượng",
+                    "Thời gian giao nhận sản phẩm",
+                  ],
+                },
+              ],
+            },
+            {
+              num: "02",
+              heading: "Phạm vi sử dụng thông tin",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Thông tin cá nhân của khách hàng sẽ chỉ được Bánh mì Thương sử dụng trong nội bộ công ty và cho một hoặc tất cả các mục đích sau đây:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Hỗ trợ khách hàng.",
+                    "Cung cấp thông tin liên quan đến dịch vụ.",
+                    "Xử lý đơn đặt hàng và cung cấp dịch vụ và thông tin qua web của chúng tôi theo yêu cầu của bạn.",
+                    "Chúng tôi có thể sẽ gửi thông tin sản phẩm, dịch vụ mới, thông tin về các sự kiện sắp tới hoặc thông tin tuyển dụng nếu quý khách đăng kí nhận email thông báo.",
+                    "Ngoài ra, chúng tôi sẽ sử dụng thông tin bạn cung cấp để hỗ trợ quản lý tài khoản khách hàng; xác nhận và thực hiện các giao dịch tài chính liên quan đến các khoản thanh toán trực tuyến của bạn.",
+                  ],
+                },
+              ],
+            },
+            {
+              num: "03",
+              heading: "Thời gian lưu trữ thông tin",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Bánh mì Thương sẽ lưu trữ thông tin cho đến khi khách hàng có yêu cầu xóa.\nKhách hàng có thể gửi yêu cầu xóa qua các thông tin liên hệ.",
+                },
+              ],
+            },
+            {
+              num: "04",
+              heading:
+                "Những người hoặc tổ chức có thể được tiếp cận với thông tin cá nhân",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Đối tượng được tiếp cận với thông tin cá nhân của khách hàng thuộc một trong những trường hợp sau:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "CÔNG TY TNHH BÁNH MÌ THƯƠNG",
+                    "Các đối tác có ký hợp đồng thực hiện một phần dịch vụ với công ty, phía đối tác chỉ được cung cấp thông tin theo đúng thỏa thuận hợp đồng.",
+                  ],
+                },
+              ],
+            },
+            {
+              num: "05",
+              heading:
+                "Phương tiện và công cụ để người dùng tiếp cận và chỉnh sửa dữ liệu cá nhân",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Bánh mì Thương thu thập thông tin khách hàng qua website và các kênh liên hệ đặt mua sản phẩm/dịch vụ như:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Hotline : 09xx xxx xxx",
+                    "Email: banhmithuong2026@gmail.com",
+                    "Facebook: Bánh mì Thương",
+                  ],
+                },
+                {
+                  type: "p",
+                  text: "Khách hàng có thể liên hệ qua các kênh trên để yêu cầu.",
+                },
+              ],
+            },
+            {
+              num: "06",
+              heading:
+                "Cơ chế tiếp nhận và giải quyết khiếu nại liên quan đến thông tin cá nhân",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Bánh mì Thương xin cam kết không bán, chia sẻ hay cho thuê thông tin cá nhân của khách hàng cho bất kỳ người nào khác. Chỉ sử dụng thông tin cá nhân của khách hàng trong các trường hợp sau:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Nâng cao chất lượng dịch vụ và trải nghiệm khách hàng",
+                    "Giải quyết tranh chấp, khiếu nại",
+                    "Khi cơ quan pháp luật có yêu cầu theo quy định",
+                  ],
+                },
+                {
+                  type: "p",
+                  text: "Nếu có bất kỳ thắc mắc/góp ý/khiếu nại liên quan đến việc thông tin cá nhân bị sử dụng sai mục đích hoặc vượt phạm vi thông báo, khách hàng vui lòng liên hệ:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Hotline : 09xx xxx xxx",
+                    "Email: banhmithuong2026@gmail.com",
+                    "Facebook: Bánh mì Thương",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        order: {
+          id: "order",
+          label: "Chính sách đặt hàng",
+          title: "Chính Sách Đặt Hàng - Bánh Mì Thương",
+          intro:
+            "<strong>Bánh mì Thương</strong> xin cam kết bảo vệ thông tin của khách hàng theo chính sách dưới đây.",
+          sections: [
+            {
+              num: "01",
+              heading: "Thời gian nhận đơn & Giao hàng",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Khung giờ hoạt động: 06:00 – 21:00 hằng ngày (bao gồm cả Thứ 7, Chủ nhật và Ngày lễ).\nThời gian chuẩn bị: Từ 10 – 15 phút đối với các đơn hàng lẻ.\nĐơn hàng số lượng lớn (từ 15 phần trở lên): Quý khách vui lòng đặt trước tối thiểu 02 tiếng (hoặc đặt trước 01 ngày nếu giao vào khung giờ cao điểm buổi sáng 06:30 – 08:30) để bếp chuẩn bị chu đáo nhất.",
+                },
+              ],
+            },
+            {
+              num: "02",
+              heading: "Các kênh đặt hàng chính thức",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Quý khách có thể đặt món nhanh chóng qua các kênh sau:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Đặt trực tiếp tại cửa hàng: 123 Đường ABC, Quận XYZ, TP.HCM",
+                    "Hotline: 09xx xxx xxx",
+                    "Facebook: Bánh mì Thương",
+                  ],
+                },
+              ],
+            },
+            {
+              num: "03",
+              heading: "Chính sách giao hàng & Phí vận chuyển",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Giao tận nơi trong khu vực nội thành TP. Hồ Chí Minh.\nMiễn phí giao hàng trong bán kính 2km.\nLưu ý đóng gói: Bánh mì và phần nước sốt/rau ăn kèm có thể được đóng gói riêng theo yêu cầu để đảm bảo bánh luôn giữ được độ giòn ngon khi đến tay quý khách.",
+                },
+              ],
+            },
+            {
+              num: "04",
+              heading: "Chính sách đổi trả & Hoàn tiền",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Sự hài lòng của quý khách là niềm vui của Bánh mì Thương. Chúng tôi cam kết hỗ trợ đổi mới hoặc hoàn tiền trong các trường hợp:",
+                },
+                {
+                  type: "ul",
+                  items: [
+                    "Giao nhầm món, thiếu món hoặc sai yêu cầu ghi chú (không hành, không ớt, để riêng sốt...).",
+                    "Sản phẩm bị hư hỏng, đổ vỡ hoặc biến dạng nghiêm trọng trong quá trình vận chuyển.",
+                    "Điều kiện áp dụng: Quý khách vui lòng chụp ảnh/quay video tình trạng đơn hàng ngay khi nhận và phản hồi qua Hotline trong vòng 30 phút kể từ lúc nhận hàng để được xử lý nhanh nhất.",
+                  ],
+                },
+              ],
+            },
+            {
+              num: "05",
+              heading: "Chính sách hủy hoặc thay đổi đơn hàng",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Đối với đơn hàng lẻ, khách hàng có thể thay đổi món hoặc hủy đơn trong vòng 05 phút kể từ lúc đặt (trước khi bếp tiến hành nướng bánh và chế biến).\nĐối với đơn đặt trước, khách hàng vui lòng thông báo thay đổi số lượng hoặc hủy đơn trước giờ giao dự kiến ít nhất 02 tiếng.",
+                },
+              ],
+            },
+          ],
+        },
+        payment: {
+          id: "payment",
+          label: "Chính sách thanh toán",
+          title: "Chính Sách Thanh Toán - Bánh Mì Thương",
+          intro:
+            "<strong>Bánh mì Thương</strong> mang đến nhiều hình thức thanh toán nhanh gọn và an toàn để khách hàng dễ dàng thưởng thức trọn vẹn hương vị bánh mì Sài Gòn dù mua trực tiếp tại tiệm hay đặt giao tận nơi.",
+          sections: [
+            {
+              num: "01",
+              heading: "Thanh toán khi nhận hàng (COD)",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Áp dụng khi mua trực tiếp tại cửa hàng hoặc thanh toán cho nhân viên giao hàng khi nhận món.",
+                },
+              ],
+            },
+            {
+              num: "02",
+              heading: "Thanh toán online",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Thanh toán qua ngân hàng: Quý khách có thể quét mã QR tại quầy hoặc chuyển khoản qua ứng dụng ngân hàng.\nThanh toán qua ví điện tử: Quý khách có thể quét mã thanh toán qua ví điện tử (MoMo ,ZaloPay,...)",
+                },
+              ],
+            },
+          ],
+        },
+      };
+
       // -------------------- 2. TRẠNG THÁI ỨNG DỤNG (STATE) --------------------
       let state = {
         currentView: "home",
@@ -939,6 +1186,7 @@
         heroInterval: null,
         selectedProductId: "bm-truyen-thong",
         selectedArticleId: "bi-quyet-banh-mi",
+        selectedPolicyId: "privacy",
         detailQty: 1,
         menuSearch: "",
         menuCategory: "all",
@@ -1025,6 +1273,9 @@
         } else if (view === "article" && param) {
           state.selectedArticleId = param;
           state.currentView = "article";
+        } else if (view === "policy" && param) {
+          state.selectedPolicyId = POLICIES[param] ? param : "privacy";
+          state.currentView = "policy";
         } else if (view === "register") {
           state.currentView = "auth";
           state.authMode = "register";
@@ -1142,6 +1393,9 @@
             break;
           case "article":
             main.innerHTML = renderArticleDetailView();
+            break;
+          case "policy":
+            main.innerHTML = renderPolicyView();
             break;
           case "contact":
             main.innerHTML = renderContactView();
@@ -1783,6 +2037,77 @@
         `;
       }
 
+      // --- TRANG CHÍNH SÁCH (BẢO MẬT / ĐẶT HÀNG / THANH TOÁN - THEO THIẾT KẾ FIGMA) ---
+      function renderPolicyView() {
+        const policy = POLICIES[state.selectedPolicyId] || POLICIES.privacy;
+
+        return `
+          <div class="view-section py-10 sm:py-16">
+            <div class="max-w-[920px] mx-auto px-4 sm:px-6">
+              <!-- Nút Quay lại trang chủ -->
+              <button
+                type="button"
+                onclick="navigateTo('home')"
+                class="inline-flex items-center gap-2 text-brand-brown hover:text-brand-amber text-sm font-bold mb-8 transition-colors"
+              >
+                <span>←</span>
+                <span>Quay lại trang chủ</span>
+              </button>
+
+              <!-- Khung trắng bo tròn chứa nội dung chính sách -->
+              <article class="bg-white rounded-[28px] px-6 py-10 sm:px-14 sm:py-14 lg:px-16 lg:py-16 shadow-soft border border-brand-brown/5">
+                <!-- Tiêu đề đầu trang căn giữa -->
+                <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                  <p class="text-brand-amber text-sm sm:text-base font-bold mb-2">
+                    ${policy.label}
+                  </p>
+                  <h1 class="text-brand-brown text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight mb-3.5">
+                    ${policy.title}
+                  </h1>
+                  <p class="text-brand-text text-sm sm:text-[15px] leading-relaxed">
+                    ${policy.intro}
+                  </p>
+                </header>
+
+                <!-- Danh sách các mục 01, 02, ... -->
+                <div class="space-y-7 sm:space-y-8">
+                  ${policy.sections
+                    .map(
+                      (sec) => `
+                      <section>
+                        <div class="flex items-center gap-3 mb-3">
+                          <span class="w-7 h-7 rounded-full bg-brand-brown text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                            ${sec.num}
+                          </span>
+                          <h2 class="text-brand-brown text-base sm:text-[17px] font-extrabold leading-snug">
+                            ${sec.heading}
+                          </h2>
+                        </div>
+                        <div class="space-y-3 text-brand-text text-sm sm:text-[15px] leading-relaxed">
+                          ${sec.blocks
+                            .map((blk) => {
+                              if (blk.type === "ul") {
+                                return `
+                                  <ul class="list-disc pl-5 space-y-1">
+                                    ${blk.items.map((item) => `<li>${item}</li>`).join("")}
+                                  </ul>
+                                `;
+                              }
+                              return `<p class="whitespace-pre-line">${blk.text}</p>`;
+                            })
+                            .join("")}
+                        </div>
+                      </section>
+                    `,
+                    )
+                    .join("")}
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
+      }
+
       // --- TRANG 6: LIÊN HỆ ---
       function renderContactView() {
         return `
@@ -1890,6 +2215,15 @@
         return `
           <div class="view-section py-10 sm:py-16">
             <div class="max-w-[1260px] mx-auto px-4 sm:px-6">
+              <button
+                type="button"
+                onclick="navigateTo('menu')"
+                class="inline-flex items-center gap-2 text-brand-brown hover:text-brand-amber text-sm font-bold mb-8 transition-colors"
+              >
+                <span>←</span>
+                <span>Quay lại thực đơn</span>
+              </button>
+
               <form onsubmit="handleCheckout(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-7 bg-white rounded-[28px] p-6 sm:p-10 shadow-soft border border-brand-brown/5">
                   <h2 class="text-brand-brown text-2xl font-extrabold uppercase mb-6">THÔNG TIN GIAO HÀNG</h2>
@@ -2271,8 +2605,8 @@
                         </a>
                         và
                         <a
-                          href="#privacy"
-                          onclick="showToast('Đang hiển thị Chính sách bảo mật của Thương'); return false;"
+                          href="#policy-privacy"
+                          onclick="navigateTo('policy', 'privacy'); return false;"
                           class="text-brand-amber hover:underline"
                         >
                           Chính sách bảo mật
