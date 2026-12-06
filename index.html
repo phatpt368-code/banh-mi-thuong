@@ -772,23 +772,6 @@
             "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80",
         },
         {
-          id: "ca-phe-sua-da",
-          name: "Cà phê sữa đá",
-          category: "do-uong",
-          price: 15000,
-          featured: true,
-          badge: "",
-          shortDesc:
-            "Đậm đà vị cà phê, hòa quyện cùng sữa ngọt béo, đánh thức mọi giác quan.",
-          tagline: "ĐẬM ĐÀ CÀ PHÊ – NGỌT BÉO HÀI HÒA",
-          detailDesc:
-            "Ly cà phê sữa đá mang hương thơm đặc trưng của cà phê rang xay, kết hợp cùng sữa đặc béo ngọt và đá mát lạnh. Vị cà phê đậm đà hòa quyện với chút ngọt béo vừa phải, tạo nên thức uống quen thuộc đầy cuốn hút.",
-          ingredients: ["Cà phê rang xay", "Sữa đặc", "Đá viên"],
-          image: "images/ca-phe-sua-da.jpg",
-          fallbackImage:
-            "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
-        },
-        {
           id: "bac-xiu",
           name: "Bạc xỉu",
           category: "do-uong",
@@ -820,6 +803,23 @@
           image: "images/tra-tac.jpg",
           fallbackImage:
             "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: "ca-phe-sua-da",
+          name: "Cà phê sữa đá",
+          category: "do-uong",
+          price: 15000,
+          featured: true,
+          badge: "Bán chạy",
+          shortDesc:
+            "Đậm đà vị cà phê, hòa quyện cùng sữa ngọt béo, đánh thức mọi giác quan.",
+          tagline: "ĐẬM ĐÀ CÀ PHÊ – NGỌT BÉO HÀI HÒA",
+          detailDesc:
+            "Ly cà phê sữa đá mang hương thơm đặc trưng của cà phê rang xay, kết hợp cùng sữa đặc béo ngọt và đá mát lạnh. Vị cà phê đậm đà hòa quyện với chút ngọt béo vừa phải, tạo nên thức uống quen thuộc đầy cuốn hút.",
+          ingredients: ["Cà phê rang xay", "Sữa đặc", "Đá viên"],
+          image: "images/ca-phe-sua-da.jpg",
+          fallbackImage:
+            "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
         },
         {
           id: "tra-dao-cam-sa",
@@ -1217,7 +1217,7 @@
         return amount.toLocaleString("vi-VN") + "đ";
       }
 
-      function renderProductCard(product) {
+      function renderProductCard(product, showBadge = true) {
         return `
           <article class="bg-white rounded-[22px] p-3.5 shadow-card flex flex-col group transition-all duration-250 hover:-translate-y-1.5 hover:shadow-soft border border-brand-brown/5">
             <div
@@ -1225,7 +1225,7 @@
               class="relative rounded-2xl overflow-hidden aspect-[4/3.2] bg-cream-warm cursor-pointer"
             >
               ${
-                product.badge
+                showBadge && product.badge
                   ? `<span class="absolute top-3 left-3 z-10 bg-brand-amber text-brand-brown text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">${product.badge}</span>`
                   : ""
               }
@@ -1752,13 +1752,11 @@
       function renderMenuView() {
         const q = state.menuSearch.trim().toLowerCase();
         const filtered = PRODUCTS.filter((p) => {
-          const matchCat =
-            state.menuCategory === "all" || p.category === state.menuCategory;
           const matchQuery =
             !q ||
             p.name.toLowerCase().includes(q) ||
             p.shortDesc.toLowerCase().includes(q);
-          return matchCat && matchQuery;
+          return matchQuery;
         });
 
         return `
@@ -1795,34 +1793,10 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 mb-8">
-                ${[
-                  { id: "all", label: "Tất cả món (9)" },
-                  { id: "banh-mi", label: "Bánh mì nóng giòn (5)" },
-                  { id: "do-uong", label: "Thức uống giải nhiệt (4)" },
-                ]
-                  .map(
-                    (tab) => `
-                    <button
-                      type="button"
-                      onclick="setMenuCategory('${tab.id}')"
-                      class="px-5 py-2.5 rounded-full text-sm font-bold transition-all ${
-                        state.menuCategory === tab.id
-                          ? "bg-brand-brown text-white shadow-xs"
-                          : "bg-white text-brand-brown hover:bg-cream-warm border border-brand-brown/15"
-                      }"
-                    >
-                      ${tab.label}
-                    </button>
-                  `,
-                  )
-                  .join("")}
-              </div>
-
               ${
                 filtered.length > 0
                   ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                      ${filtered.map((p) => renderProductCard(p)).join("")}
+                      ${filtered.map((p) => renderProductCard(p, false)).join("")}
                     </div>`
                   : `<div class="bg-white rounded-3xl p-12 text-center shadow-card">
                       <p class="text-brand-brown text-lg font-bold mb-2">Không tìm thấy món phù hợp</p>
